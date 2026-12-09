@@ -1,71 +1,83 @@
 <!DOCTYPE html>
-
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Sistema de Camiones</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>Control de Viajes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="estilo.css">
 <link rel="manifest" href="manifest.json">
-
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script> 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
 </head>
-
 <body>
 
-<h1>🚛 Control de Viajes</h1>
+<header>
+  <h1>🚛 Control de Viajes</h1>
+  <p>Gastos, rendimiento y ganancia de cada viaje</p>
+</header>
 
-<div class="formulario">
+<main>
 
-<input type="date" id="fecha">
-<input type="text" id="chofer" placeholder="Chofer">
-<input type="text" id="viaje" placeholder="Destino">
+  <section class="resumen" id="resumen"></section>
 
-<input type="number" id="kmInicio" placeholder="KM inicio">
-<input type="number" id="kmFinal" placeholder="KM final">
+  <section class="tarjeta">
+    <h2>Nuevo viaje</h2>
+    <div class="formulario">
+      <label>Fecha <input type="date" id="fecha"></label>
+      <label>Chofer <input type="text" id="chofer" placeholder="Nombre"></label>
+      <label>Destino <input type="text" id="destino" placeholder="Ej: San José → Limón"></label>
 
-<input type="number" id="litros" placeholder="Litros">
-<input type="number" id="tanque" placeholder="Tanque lleno (₡)">
-<input type="number" id="combustible" placeholder="Combustible ₡">
+      <label>Kilometraje al salir <input type="number" id="kmInicio" min="0" placeholder="Lo que marcaba el odómetro"></label>
+      <label>Kilometraje al llegar <input type="number" id="kmFinal" min="0" placeholder="Lo que marca al terminar"></label>
+      <label>Litros de diésel gastados <input type="number" id="litros" min="0" step="0.01" placeholder="Litros"></label>
 
-<input type="number" id="salario" placeholder="Salario chofer">
-<input type="number" id="otros" placeholder="Otros gastos">
+      <label>Costo del combustible (₡) <input type="number" id="combustible" min="0" placeholder="₡ pagados en diésel"></label>
+      <label>Salario del chofer (₡) <input type="number" id="salario" min="0" placeholder="₡ pago por el viaje"></label>
+      <label>Otros gastos (₡) <input type="number" id="otros" min="0" placeholder="Peajes, comida, reparaciones"></label>
 
-<button onclick="agregar()">Agregar</button>
+      <label>Ingreso del viaje (₡) <input type="number" id="ingreso" min="0" placeholder="Lo que cobró por el flete"></label>
+    </div>
+    <p class="error" id="error"></p>
+    <button class="primario" id="btnAgregar">Guardar viaje</button>
+  </section>
 
-</div>
+  <section class="tarjeta">
+    <div class="barra">
+      <h2>Historial</h2>
+      <input type="search" id="buscar" placeholder="Buscar chofer o destino…">
+    </div>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th><th>Chofer</th><th>Destino</th><th>KM</th>
+            <th>Litros</th><th>Rend. km/L</th><th>Gastos</th>
+            <th>Costo/km</th><th>Ingreso</th><th>Ganancia</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="tablaViajes"></tbody>
+      </table>
+    </div>
+    <div class="acciones">
+      <button class="primario" id="btnPDF">📄 Generar PDF</button>
+      <button class="secundario" id="btnCSV">📊 Exportar Excel (CSV)</button>
+    </div>
+  </section>
 
-<table>
-<thead>
-<tr>
-    <th>Fecha</th>
-    <th>Chofer</th>
-    <th>Viaje</th>
-    <th>KM</th>
-    <th>Litros</th>
-    <th>L/KM</th>
-    <th>Tanque</th>
-    <th>Combustible</th>
-    <th>Salario</th>
-    <th>Otros</th>
-    <th>Total</th>
-    <th>❌</th>
-</tr>
-</thead>
+  <details class="tarjeta ayuda">
+    <summary>¿Qué significa cada cosa?</summary>
+    <ul>
+      <li><b>KM:</b> kilómetros recorridos = km al llegar − km al salir.</li>
+      <li><b>Rendimiento (km/L):</b> cuántos kilómetros avanza el camión por cada litro. Más alto = mejor. Un camión pesado suele andar entre 2 y 5 km/L.</li>
+      <li><b>Gastos:</b> combustible + salario + otros gastos.</li>
+      <li><b>Costo/km:</b> cuánto le cuesta cada kilómetro recorrido.</li>
+      <li><b>Ingreso:</b> lo que le pagaron por el viaje (flete).</li>
+      <li><b>Ganancia:</b> ingreso − gastos. Si sale en rojo, el viaje dio pérdida.</li>
+    </ul>
+  </details>
 
-<tbody id="tablaViajes"></tbody>
-</table>
-
-<tbody id="tablaViajes"></tbody>
-</table>
-
-<h2 id="total"></h2>
-
-<button onclick="generarPDF()">📄 Generar PDF</button>
+</main>
 
 <script src="control.js"></script>
-
 </body>
 </html>
