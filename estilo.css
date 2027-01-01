@@ -15,9 +15,10 @@ body { margin: 0; background: var(--fondo); color: var(--texto); }
 header {
   background: linear-gradient(135deg, var(--azul), var(--azul-claro));
   color: #fff;
-  text-align: center;
   padding: 22px 15px;
 }
+.encabezado { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.encabezado-copy { text-align: left; }
 header h1 { margin: 0; font-size: 1.6rem; }
 header p { margin: 6px 0 0; opacity: .85; font-size: .95rem; }
 
@@ -113,6 +114,8 @@ td button.borrar { background: transparent; color: var(--rojo); padding: 4px 8px
 .ayuda ul { line-height: 1.7; margin-bottom: 0; }
 
 @media (max-width: 600px) {
+  .encabezado { flex-direction: column; gap: 0; }
+  .encabezado-copy { text-align: center; }
   header h1 { font-size: 1.3rem; }
   main { padding: 10px; }
   .formulario { grid-template-columns: 1fr; }

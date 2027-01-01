@@ -5,6 +5,7 @@
 <title>Control de Viajes</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="logo.css">
 <link rel="manifest" href="manifest.json">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
@@ -12,8 +13,26 @@
 <body>
 
 <header>
-  <h1>🚛 Control de Viajes</h1>
-  <p>Gastos, rendimiento y ganancia de cada viaje</p>
+  <div class="encabezado">
+    <div class="encabezado-copy">
+      <h1>Control de Viajes</h1>
+      <p>Gastos, rendimiento y ganancia de cada viaje</p>
+    </div>
+    <div class="car-container" aria-hidden="true">
+      <div class="car-scene">
+        <div class="car">
+          <div class="window"></div>
+          <div class="cargo-details"></div>
+          <div class="door"></div>
+          <div class="lights"></div>
+        </div>
+        <div class="wheels wheels1"></div>
+        <div class="wheels wheels2"></div>
+        <div class="street"></div>
+        <div class="post"></div>
+      </div>
+    </div>
+  </div>
 </header>
 
 <main>
